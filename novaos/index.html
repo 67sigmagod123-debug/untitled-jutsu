@@ -133,6 +133,79 @@ html.light-mode #menubar{background:rgba(246,249,253,.72);border-color:rgba(50,6
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 html.animations-off #os,html.animations-off #os:before,html.animations-off .widget{animation:none!important}
 
+
+/* phone/tablet adaptation — desktop remains unchanged above 760px */
+@media (max-width:760px), (pointer:coarse) and (max-width:900px){
+  :root{--taskbar-h:62px}
+  html,body{height:100%;height:100dvh;min-height:100%;overscroll-behavior:none}
+  #os{height:100dvh;min-height:100dvh}
+  #desktop-icons{top:calc(env(safe-area-inset-top) + 12px);left:10px;right:10px;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-columns:auto;gap:4px;max-height:calc(100dvh - var(--taskbar-h) - env(safe-area-inset-top) - 28px);overflow:auto;padding:4px}
+  .desktop-icon{width:100%;height:76px;gap:5px;font-size:10px}
+  .desktop-icon .glyph{width:36px;height:36px;font-size:20px}
+  #desktop-widgets{display:none!important}
+  #taskbar{height:calc(var(--taskbar-h) + env(safe-area-inset-bottom));padding:0 5px env(safe-area-inset-bottom);justify-content:space-between}
+  .task-left{position:static;left:auto;gap:2px}
+  .task-center{flex:1;min-width:0;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .task-center::-webkit-scrollbar{display:none}
+  .task-right{position:static;right:auto;gap:1px}
+  .task-btn{width:40px;height:44px;flex:0 0 40px;border-radius:11px;font-size:18px}
+  .task-btn.app-task{display:none}
+  .task-sep,.show-desktop{display:none}
+  .system-btn{min-width:38px;height:42px;padding:0 5px}
+  .tray-clock{min-width:0;padding:4px;font-size:9px}
+  .tray-clock strong{font-size:10px}
+  #window-layer{inset:env(safe-area-inset-top) 0 calc(var(--taskbar-h) + env(safe-area-inset-bottom));}
+  .window,.window.maximized{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;border-radius:0!important;resize:none!important;transform:none}
+  .titlebar{height:48px;flex-basis:48px;padding-left:12px;gap:8px;touch-action:pan-y}
+  .title-name{font-size:13px}
+  .win-control{width:46px;min-width:44px;font-size:15px}
+  .window-body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .panel{position:absolute;bottom:calc(var(--taskbar-h) + env(safe-area-inset-bottom) + 8px);max-height:calc(100dvh - var(--taskbar-h) - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 18px);overflow:auto}
+  #start-menu,#search-panel{left:8px;right:8px;width:auto;max-width:none;transform:translateY(12px) scale(.99);padding:14px}
+  #start-menu.show,#search-panel.show{transform:translateY(0) scale(1)}
+  .app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .app-tile{min-height:72px;padding:8px 2px;font-size:10px}
+  .app-tile .tile-icon{width:38px;height:38px}
+  #quick-panel,#notification-panel,#calendar-panel{left:8px;right:8px;width:auto;max-width:none}
+  .quick-tile{min-height:58px}
+  .calendar-grid button{min-height:38px}
+  .site-announcement{top:calc(env(safe-area-inset-top) + 8px);max-width:calc(100vw - 18px);font-size:10px}
+  .login-foot{bottom:calc(14px + env(safe-area-inset-bottom))}
+  .login-card{width:min(360px,calc(100vw - 30px))}
+  .login-field input{font-size:16px}
+  .login-field button{min-width:48px;min-height:48px}
+  .browser-page{padding:18px 13px}
+  .browser-brand{font-size:29px}
+  .file-layout,.notes-layout{grid-template-columns:1fr}
+  .file-sidebar{display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px}
+  .file-side-btn{white-space:nowrap;width:auto;min-height:40px}
+  .notes-list{display:flex;gap:5px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px}
+  .note-entry{min-width:118px;margin:0}
+  .note-editor{padding:13px}
+  .app-pad{padding:13px}
+  .toolbar{overflow-x:auto;white-space:nowrap}
+  .input-dark,.nova-app input,.nova-app select,.nova-app textarea{font-size:16px}
+  .window-body button,.panel button{touch-action:manipulation}
+}
+@media (max-width:420px){
+  #desktop-icons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .task-btn{width:36px;flex-basis:36px}
+  .task-right .system-btn:nth-child(2){display:none}
+  .app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app-pad{padding:11px}
+  .browser-top{padding:0 7px;gap:4px}
+  .browser-top button{width:34px;height:36px;flex:none}
+  .browser-address input{font-size:16px}
+  .calc-wrap{margin:10px auto;padding:12px}
+}
+@media (max-height:560px) and (max-width:900px){
+  .login-foot{display:none}
+  .avatar{width:62px;height:62px;font-size:28px;margin-bottom:10px}
+  .login-card p{margin-bottom:12px}
+  .boot-orb{width:65px;height:65px;margin-bottom:12px}
+  .boot-progress{margin-top:20px}
+}
+
 </style>
 </head>
 <body>
