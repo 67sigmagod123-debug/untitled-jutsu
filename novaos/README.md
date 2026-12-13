@@ -39,7 +39,7 @@ The built-in browser is a browser interface inside the novaOS web app, not a sep
 
 ## Verification
 
-The included Playwright QA script is `tests/test_novaos_2.py`. It exercises startup, sign-in, consent and cookie attributes, cookie removal/reset/fallback, browser tabs/navigation/bookmarks/export/shortcuts, Files, Notes, Calculator, Terminal, Settings, Reminders, Calendar, Music file playback, Start menu search, animation preferences, mobile layout, and uncaught browser errors.
+The release was verified using a Playwright QA harness with 14 verification groups. The downloadable `novaOS-2.0.zip` source package includes the harness at `tests/test_novaos_2.py`. It exercises startup, sign-in, consent and cookie attributes, cookie removal/reset/fallback, browser tabs/navigation/bookmarks/export/shortcuts, Files, Notes, Calculator, Terminal, Settings, Reminders, Calendar, Music file playback, Start menu search, animation preferences, mobile layout, and uncaught browser errors.
 
 The production JavaScript can be syntax-checked by extracting the inline script and running `node --check`. See `docs/novaOS-2.0-design.md` for design goals and platform boundaries.
 
