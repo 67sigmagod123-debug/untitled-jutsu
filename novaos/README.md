@@ -72,6 +72,7 @@ Run:
 ```bash
 python tests/test_novaos_2.py
 python tests/test_modular_apps.py
+python tests/test_master_studio.py
 ```
 
 The release test set covers original desktop and privacy regressions plus on-demand app loading, contacts, photos, paint, weather, video player, Code Studio, Mail, Documents, App Store install/uninstall, GitHub results, local AI endpoint handling, system monitor cleanup, media/3D fallback, restart cleanup and uncaught browser errors.
