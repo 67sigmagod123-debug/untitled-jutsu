@@ -1,0 +1,13 @@
+export function mount(root, R) {
+  root.innerHTML=`<div class="nova-app"><div class="eyebrow">CANVAS</div><h1>Paint</h1><p class="sub">A simple drawing studio. Your artwork stays on this device unless you export it.</p><div class="toolbar"><label class="small">Color <input id="paint-color" type="color" value="#26385f" style="width:42px;padding:2px;height:34px"></label><label class="small">Size <input id="paint-size" type="range" min="1" max="48" value="6" style="width:110px;vertical-align:middle"></label><button id="paint-eraser">Eraser</button><button id="paint-clear">Clear</button><label class="small">Add image <input id="paint-image" type="file" accept="image/*" style="max-width:180px"></label><span class="grow"></span><button class="primary" id="paint-save">Export PNG</button></div><div class="canvas-wrap"><canvas id="paint-canvas" width="1100" height="620"></canvas></div><div class="statusline">Draw with your mouse, trackpad or touch. PNG export uses the full canvas resolution.</div></div>`;
+  const $=s=>root.querySelector(s),canvas=$('#paint-canvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);canvas.dataset.blank=canvas.toDataURL();let drawing=false,last=null,erase=false;
+  const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};
+  canvas.addEventListener('pointerdown',e=>{drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(last.x,last.y)});
+  canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Number($('#paint-size').value);ctx.strokeStyle=erase?'#fff':$('#paint-color').value;ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+  const stop=()=>{drawing=false;last=null};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+  $('#paint-eraser').onclick=()=>{erase=!erase;$('#paint-eraser').textContent=erase?'Use brush':'Eraser'};
+  $('#paint-clear').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)};
+  $('#paint-image').onchange=e=>{const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url)};img.onerror=()=>{URL.revokeObjectURL(url);R.notify('Paint','That image could not be opened.')};img.src=url};
+  $('#paint-save').onclick=()=>canvas.toBlob(blob=>{if(blob)R.download(`novaOS-art-${Date.now()}.png`,blob);else R.notify('Paint','Could not export this canvas.')},'image/png');
+  return ()=>{stop()};
+}
