@@ -1,0 +1,20 @@
+{
+  "schema": "novaos-site-config",
+  "version": 1,
+  "brand": "novaOS",
+  "tagline": "A new space to create",
+  "welcome": "Welcome back",
+  "loginSubtitle": "Sign in to your novaOS desktop",
+  "browserTitle": "A thoughtful place to explore.",
+  "browserSubtitle": "Search the web or enter a website address.",
+  "announcement": "",
+  "accent": "#5b8def",
+  "wallpaper": 0,
+  "light": false,
+  "animations": true,
+  "showWidgets": true,
+  "showDesktopIcons": true,
+  "visibleApps": ["files","browser","notes","calculator","settings","terminal","music","calendar","reminders","photos","contacts","mail","clock","weather","paint","voice-memos","ai-studio","github-explorer","three-studio","app-store","system-monitor","documents","video-player","code-studio"],
+  "appOrder": ["files","browser","notes","calculator","settings","terminal","music","calendar","reminders","photos","contacts","mail","clock","weather","paint","voice-memos","ai-studio","github-explorer","three-studio","app-store","system-monitor","documents","video-player","code-studio"],
+  "appNames": {}
+}
