@@ -7,7 +7,7 @@ novaOS is a browser-hosted desktop environment with an animated startup flow, a 
 
 ## What's new in 3.0
 
-- A lazy-loaded app system: app modules are imported only when the app is opened. Production app modules and their stylesheet are versioned as separate GitHub files and fetched from the pinned novaOS release branch on demand.
+- A lazy-loaded app system: app modules are imported only when the app is opened. Production app modules and their stylesheet are versioned as separate GitHub files and fetched from the pinned novaOS release branch through jsDelivr on demand (with JavaScript/CSS MIME types suitable for browser module loading).
 - Every app has its own entry module under `apps/` and returns a cleanup function. Closing an app stops its timers, fetch requests, media streams, observers, animation loops, and object URLs.
 - App Store can install and remove optional apps without deleting their saved data.
 - **Video Player:** local video queue, playback speed, subtitles, next-video playback, and local-only media.
@@ -21,7 +21,7 @@ novaOS is a browser-hosted desktop environment with an animated startup flow, a 
 - **Voice Memos:** browser microphone recording with local saving when microphone permission is granted.
 - **nova AI:** connects to a local Ollama, LM Studio, or OpenAI-compatible model endpoint; it does not require or store a cloud API key.
 - **GitHub Explorer:** searches GitHub's public repository API for open-source apps, libraries, AI models and image projects.
-- **3D Studio:** lazy-loads Three.js r180 from the official GitHub repository and provides an animated CSS preview when WebGL or the external library is unavailable.
+- **3D Studio:** lazy-loads Three.js r180 from the official GitHub repository through jsDelivr and provides an animated CSS preview when WebGL or the external library is unavailable.
 - **System Monitor:** browser-visible storage/memory estimates and running app/module activity.
 - **Documents:** local text/Markdown editor with import/export.
 
@@ -31,7 +31,7 @@ Files, nova Browser, Notes, Calculator, Settings, Terminal, Music, Calendar, and
 
 ## Run locally
 
-Open `index.html` in a recent Chrome, Edge, Firefox, or Safari browser. Wait for startup and choose **Continue as Guest**. No package installation or build command is required. Browser module imports require the site to be served over HTTP(S); opening the file directly via `file://` may prevent app modules from loading. In production the separately versioned app modules are loaded from the public GitHub source branch; an internet connection is therefore required to open app windows.
+Open `index.html` in a recent Chrome, Edge, Firefox, or Safari browser. Wait for startup and choose **Continue as Guest**. No package installation or build command is required. Browser module imports require the site to be served over HTTP(S); opening the file directly via `file://` may prevent app modules from loading. In production the separately versioned app modules are loaded through jsDelivr from the public GitHub source branch; an internet connection is therefore required to open app windows.
 
 ## App module lifecycle
 
