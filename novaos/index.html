@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="./nova-icon.svg" />
 <link rel="apple-touch-icon" href="./nova-icon.svg" />
 <script>
-(()=>{const local=location.protocol==='about:'||location.hostname==='novaos.test'||location.hostname==='localhost'||location.hostname==='127.0.0.1';const base=local?'./apps/':'https://raw.githubusercontent.com/67sigmagod123-debug/untitled-jutsu/novaos-3.0/novaos/apps/';window.__novaAppAssetBase=base;const link=document.createElement('link');link.rel='stylesheet';link.href=base+'apps.css';link.dataset.novaAppStyles='true';document.head.append(link)})();
+(()=>{const local=location.protocol==='about:'||location.hostname==='novaos.test'||location.hostname==='localhost'||location.hostname==='127.0.0.1';const base=local?'./apps/':'https://cdn.jsdelivr.net/gh/67sigmagod123-debug/untitled-jutsu@novaos-3.0/novaos/apps/';window.__novaAppAssetBase=base;const link=document.createElement('link');link.rel='stylesheet';link.href=base+'apps.css';link.dataset.novaAppStyles='true';document.head.append(link)})();
 </script>
 <title>novaOS — A new space to create</title>
 <style>
@@ -320,7 +320,7 @@ function markMasterClockStep(){masterUnlock.clockLap=true;masterUnlock.terminalP
 function authorizeMasterTerminal(){if(!masterUnlock.clockLap)return false;masterUnlock.terminalPass=true;return true}
 function getAppName(id){const item=apps.find(a=>a.id===id);return siteConfig.appNames[id]||item?.name||id}
 function getAppDescription(id){return apps.find(a=>a.id===id)?.desc||''}
-function saveSiteConfig(input){const clean=normalizeSiteConfig(input);storage.set('siteConfigBackup',siteConfig);siteConfig=clean;storage.set('siteConfig',siteConfig);state.settings.accent=clean.accent;state.settings.wallpaper=clean.wallpaper;state.settings.light=clean.light;state.settings.animations=clean.animations;storage.set('settings',state.settings);applySettings();applySiteConfig();return structuredClone(siteConfig)}
+function saveSiteConfig(input){const clean=normalizeSiteConfig(input);storage.set('siteConfigBackup',siteConfig);siteConfig=clean;storage.set('siteConfig',siteConfig);state.settings.accent=clean.accent;state.settings.wallpaper=clean.wallpaper;state.settings.light=clean.light;state.settings.animations=clean.animations;storage.set('settings',state.settings);applySettings();applySiteConfig();return cloneConfig(siteConfig)}
 function applySiteConfig(){
   document.title=`${siteConfig.brand} — ${siteConfig.tagline}`;
   $$('[data-site-brand]').forEach(el=>el.textContent=siteConfig.brand);
