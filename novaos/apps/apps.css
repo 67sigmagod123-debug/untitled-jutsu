@@ -119,3 +119,44 @@
 .master-studio .grid>.card p{min-height:44px;margin:0;line-height:1.5}
 .master-studio .grid>.card button{margin-top:auto}
 @media(max-width:760px){.master-studio{padding:14px}.master-toggle-grid{grid-template-columns:1fr}.master-app-row{grid-template-columns:34px minmax(90px,1fr) 74px 54px;gap:6px}.master-app-visible{font-size:8px}.master-footer{align-items:flex-start;flex-direction:column}.site-announcement{top:42px;max-width:calc(100vw - 18px)}}
+
+
+/* Phone layout refinements */
+@media(max-width:760px){
+  .nova-app{padding:12px;font-size:13px}
+  .nova-app h1{font-size:21px}
+  .nova-app .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:9px}
+  .nova-app .item{align-items:flex-start;flex-wrap:wrap}
+  .nova-app .item .row{flex-wrap:wrap}
+  .nova-app .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .nova-app .photo-card img{height:105px}
+  .nova-app .chat-log{height:min(38dvh,300px)}
+  .nova-app .chat-compose{align-items:stretch}
+  .nova-app .chat-compose button{min-width:48px}
+  .nova-app .three-view{height:250px;min-height:210px}
+  .nova-app .weather-hero{min-height:150px;padding:17px}
+  .nova-app .weather-temp{font-size:46px}
+  .code-layout{display:flex;flex-direction:column;height:auto;min-height:0}
+  .code-editor-panel,.code-preview-panel{min-height:250px}
+  #code-editor{min-height:220px;font-size:12px}
+  #code-preview{min-height:240px;height:240px}
+  .video-layout{display:flex;flex-direction:column}
+  .video-stage video{max-height:38dvh}
+  .video-queue{max-height:190px}
+  .master-studio{padding:12px;gap:9px}
+  .master-heading{flex-direction:column}
+  .master-heading .sub{max-width:none}
+  .master-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}
+  .master-tabs .chip{white-space:nowrap;flex:none}
+  .master-app-row{grid-template-columns:32px minmax(0,1fr);gap:8px}
+  .master-app-visible,.master-app-order{grid-column:2}
+  .master-app-order{justify-content:flex-start}
+  .master-footer{position:sticky;bottom:-12px;background:var(--surface);padding:10px 0}
+  .master-studio .grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .nova-app .form-grid{grid-template-columns:minmax(0,1fr)}
+  .nova-app .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-app .metric{font-size:24px}
+  .nova-app .weather-temp{font-size:42px}
+}
